@@ -1,4 +1,7 @@
 # E-Commerce SQL Analysis (Olist)
+**Summary:** Analyzed ~99K orders across 8 relational tables in PostgreSQL. Key findings: late deliveries (8% of orders) lowered review scores by ~1.7 points, and 97% of customers never made a second purchase.
+
+**Dataset:** [Olist Brazilian E-Commerce on Kaggle](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce)
 
 ## Goal
 Analyze 100K+ orders from a Brazilian e-commerce marketplace using PostgreSQL to find insights on sales, customers, and delivery performance.
@@ -30,8 +33,7 @@ CTEs, window functions(LAG, SUM OVER), views, DISTINCT ON, CASE logic, multi-tab
 - 2,965 orders have no delivery date; excluded from delivery-time analysis.
 - 8 delivered orders lack a delivery date; excluded from delivery-time analysis only.
 - 0 orders with impossible dates (delivered before purchase).
-- 814 duplicate review IDs; reduced to one review per order (latest) in the `clean_reviews` view.
-- 8 delivered orders lack a delivery date; excluded from delivery-time analysis only.
+- 814 duplicate review IDs; reduced to one review per order (latest) in the `clean_reviews` view
 
 
 ## Key Insights
@@ -68,3 +70,15 @@ CTEs, window functions(LAG, SUM OVER), views, DISTINCT ON, CASE logic, multi-tab
 4. Prioritize inventory and marketing on the top 5 categories, while keeping the long tail for diversification.
 5. Improve delivery-time estimates and carrier performance. Reducing late deliveries is the clearest lever for improving customer satisfaction.
 6. Keep installment options prominent for credit card checkout, and promote boleto to capture customers without cards.
+
+## How to Reproduce
+1. Download the dataset from Kaggle (link above).
+2. Create a PostgreSQL database and run `sql/01_create_tables.sql`.
+3. Import each CSV into its matching table.
+4. Run the other SQL files in numeric order.
+
+## Limitations
+- The relationship between late delivery and low reviews is a correlation, not proof of cause.
+- Repeat-purchase analysis only covers about two years of data
+
+
