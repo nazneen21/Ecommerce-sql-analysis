@@ -47,8 +47,8 @@ CTEs, window functions(LAG, SUM OVER), views, DISTINCT ON, CASE logic, multi-tab
 - Growth depends on acquiring new customers rather than retention, which explains the 2018 plateau.
 
 ### Products
--Revenue is diversified: the top category (health_beauty) contributes only 9.3% of revenue.
--the top five categories generate ~40% of revenue and the top fourteen about 74%, so the 80/20 rule only loosely applies.
+- Revenue is diversified: the top category (health_beauty) contributes only 9.3% of revenue.  
+- the top five categories generate ~40% of revenue and the top fourteen about 74%, so the 80/20 rule only loosely applies.
 
 ### Operations
 - 8% of delivered orders (7,661) arrived after the estimated date.
